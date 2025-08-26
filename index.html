@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة محل قطع غيار السيارات</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- شاشة تسجيل الدخول المقسومة -->
+    <div id="loginScreen" class="login-screen">
+        <!-- القسم الأيسر - معلومات النظام -->
+        <div class="login-info-section">
+            <div class="info-content">
+                <div class="system-logo">
+                    <i class="fas fa-car"></i>
+                    <h1>نظام إدارة محل قطع غيار السيارات</h1>
+                </div>
+
+                <div class="system-features">
+                    <h2>مميزات النظام</h2>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <i class="fas fa-boxes"></i>
+                            <div>
+                                <h3>إدارة المخزون</h3>
+                                <p>تتبع وإدارة جميع قطع الغيار بسهولة</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h3>تقارير مفصلة</h3>
+                                <p>تقارير شاملة للمبيعات والأرباح</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h3>إدارة العملاء</h3>
+                                <p>متابعة العملاء وسجل المبيعات</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h3>أمان عالي</h3>
+                                <p>حماية البيانات ونسخ احتياطية تلقائية</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="system-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-download"></i>
+                        <span>نسخ احتياطية تلقائية</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-print"></i>
+                        <span>طباعة التقارير</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-desktop"></i>
+                        <span>متوافق مع أجهزة الكمبيوتر</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم الأيمن - تسجيل الدخول -->
+        <div class="login-form-section">
+            <div class="login-container">
+                <div class="login-header">
+                    <h2>تسجيل الدخول</h2>
+                    <p>أدخل بياناتك للوصول إلى النظام</p>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <div class="input-group">
+                        <label for="username">اسم المستخدم</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="username" placeholder="أدخل اسم المستخدم" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">كلمة المرور</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        دخول النظام
+                    </button>
+                </form>
+
+                <div class="login-help">
+                    <div class="demo-accounts">
+                        <h4>حسابات تجريبية:</h4>
+                        <div class="account-info">
+                            <span><strong>المدير:</strong> admin / admin123</span>
+                            <span><strong>الموظف:</strong> manager / manager123</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="login-footer">
+                    <p><i class="fas fa-phone"></i> للدعم الفني: 01234567890</p>
+                    <p><i class="fas fa-envelope"></i> support@carparts.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- النظام الرئيسي -->
+    <div id="mainSystem" class="main-system hidden">
+        <!-- شريط التنقل العلوي -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-car"></i>
+                <span>نظام إدارة قطع الغيار</span>
+            </div>
+            <div class="nav-user">
+                <span id="currentUser">مرحباً، المدير</span>
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </nav>
+
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>لوحة التحكم</span>
+                </li>
+                <li class="menu-item" data-page="add-product">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>إضافة منتج</span>
+                </li>
+                <li class="menu-item" data-page="products">
+                    <i class="fas fa-boxes"></i>
+                    <span>المنتجات</span>
+                </li>
+                <li class="menu-item" data-page="add-sale">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>تسجيل بيع</span>
+                </li>
+                <li class="menu-item" data-page="sales">
+                    <i class="fas fa-chart-line"></i>
+                    <span>المبيعات</span>
+                </li>
+                <li class="menu-item" data-page="reports">
+                    <i class="fas fa-file-alt"></i>
+                    <span>التقارير</span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- لوحة التحكم -->
+            <div id="dashboard" class="page active">
+                <div class="page-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> لوحة التحكم</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalProducts">0</h3>
+                            <p>إجمالي المنتجات</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalSales">0</h3>
+                            <p>إجمالي المبيعات</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">0</h3>
+                            <p>إجمالي الإيرادات (ج.م)</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="lowStock">0</h3>
+                            <p>منتجات قليلة المخزون</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div class="recent-activities">
+                        <h3><i class="fas fa-clock"></i> آخر العمليات</h3>
+                        <div id="recentActivities" class="activities-list">
+                            <p class="no-data">لا توجد عمليات حديثة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة إضافة منتج -->
+            <div id="add-product" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-plus-circle"></i> إضافة منتج جديد</h2>
+                </div>
+                <div class="form-container">
+                    <form id="productForm" class="product-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="productName">اسم المنتج</label>
+                                <input type="text" id="productName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productCategory">نوع القطعة</label>
+                                <select id="productCategory" required>
+                                    <option value="">اختر نوع القطعة</option>
+                                    <option value="mechanical">ميكانيكية</option>
+                                    <option value="electrical">كهربائية</option>
+                                    <option value="body">جسم السيارة</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="productCode">رقم الكود/الباركود</label>
+                                <input type="text" id="productCode" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productQuantity">الكمية المتوفرة</label>
+                                <input type="number" id="productQuantity" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productPrice">السعر (ج.م)</label>
+                                <input type="number" id="productPrice" min="0" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productDescription">وصف المنتج</label>
+                                <textarea id="productDescription" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                حفظ المنتج
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                <i class="fas fa-undo"></i>
+                                إعادة تعيين
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- صفحة المنتجات -->
+            <div id="products" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-boxes"></i> جميع المنتجات</h2>
+                    <div class="page-actions">
+                        <input type="text" id="searchProducts" placeholder="البحث في المنتجات..." class="search-input">
+                        <select id="filterCategory" class="filter-select">
+                            <option value="">جميع الفئات</option>
+                            <option value="mechanical">ميكانيكية</option>
+                            <option value="electrical">كهربائية</option>
+                            <option value="body">جسم السيارة</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="system.exportData()">
+                            <i class="fas fa-download"></i>
+                            تصدير البيانات
+                        </button>
+                        <button class="btn btn-secondary" onclick="system.loadSampleData()">
+                            <i class="fas fa-database"></i>
+                            تحميل بيانات تجريبية
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="productsTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>الكود</th>
+                                <th>اسم المنتج</th>
+                                <th>الفئة</th>
+                                <th>الكمية</th>
+                                <th>السعر (ج.م)</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <tr class="no-data">
+                                <td colspan="7">لا توجد منتجات مسجلة</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- صفحة تسجيل بيع -->
+            <div id="add-sale" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-shopping-cart"></i> تسجيل عملية بيع</h2>
+                </div>
+                <div class="form-container">
+                    <form id="saleForm" class="sale-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="saleProduct">المنتج</label>
+                                <select id="saleProduct" required>
+                                    <option value="">اختر المنتج</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="saleQuantity">الكمية المباعة</label>
+                                <input type="number" id="saleQuantity" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="salePrice">سعر البيع (ج.م)</label>
+                                <input type="number" id="salePrice" min="0" step="0.01" required readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="saleDate">تاريخ البيع</label>
+                                <input type="date" id="saleDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerName">اسم العميل (اختياري)</label>
+                                <input type="text" id="customerName">
+                            </div>
+                            <div class="form-group">
+                                <label for="saleNotes">ملاحظات</label>
+                                <textarea id="saleNotes" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <div class="sale-summary">
+                            <h3>ملخص العملية</h3>
+                            <div class="summary-grid">
+                                <div class="summary-item">
+                                    <span>المنتج:</span>
+                                    <span id="summaryProduct">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>الكمية:</span>
+                                    <span id="summaryQuantity">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>سعر الوحدة:</span>
+                                    <span id="summaryUnitPrice">-</span>
+                                </div>
+                                <div class="summary-item total">
+                                    <span>الإجمالي:</span>
+                                    <span id="summaryTotal">0.00 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                تسجيل البيع
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                <i class="fas fa-undo"></i>
+                                إعادة تعيين
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- صفحة المبيعات -->
+            <div id="sales" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-chart-line"></i> سجل المبيعات</h2>
+                    <div class="page-actions">
+                        <input type="text" id="searchSales" placeholder="البحث في المبيعات..." class="search-input">
+                        <input type="date" id="filterDateFrom" class="filter-select">
+                        <input type="date" id="filterDateTo" class="filter-select">
+                        <button class="btn btn-secondary" onclick="system.clearSalesFilter()">
+                            <i class="fas fa-times"></i>
+                            مسح التصفية
+                        </button>
+                    </div>
+                </div>
+                <div class="sales-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="filteredSalesCount">0</h3>
+                            <p>عدد المبيعات</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="filteredSalesTotal">0.00</h3>
+                            <p>إجمالي المبيعات (ج.م)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="salesTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>المنتج</th>
+                                <th>العميل</th>
+                                <th>الكمية</th>
+                                <th>سعر الوحدة</th>
+                                <th>الإجمالي</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTableBody">
+                            <tr class="no-data">
+                                <td colspan="7">لا توجد مبيعات مسجلة</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- صفحة التقارير -->
+            <div id="reports" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-file-alt"></i> التقارير والإحصائيات</h2>
+                </div>
+                <div class="reports-container">
+                    <div class="report-section">
+                        <h3><i class="fas fa-chart-bar"></i> تقرير المبيعات الشهرية</h3>
+                        <div class="report-controls">
+                            <select id="reportMonth">
+                                <option value="">اختر الشهر</option>
+                                <option value="1">يناير</option>
+                                <option value="2">فبراير</option>
+                                <option value="3">مارس</option>
+                                <option value="4">أبريل</option>
+                                <option value="5">مايو</option>
+                                <option value="6">يونيو</option>
+                                <option value="7">يوليو</option>
+                                <option value="8">أغسطس</option>
+                                <option value="9">سبتمبر</option>
+                                <option value="10">أكتوبر</option>
+                                <option value="11">نوفمبر</option>
+                                <option value="12">ديسمبر</option>
+                            </select>
+                            <select id="reportYear">
+                                <option value="">اختر السنة</option>
+                            </select>
+                            <div class="report-actions">
+                                <button class="btn btn-primary" onclick="system.generateMonthlyReport()">
+                                    <i class="fas fa-chart-line"></i>
+                                    إنشاء التقرير
+                                </button>
+                                <button class="btn btn-secondary" onclick="system.printMonthlyReport()" id="printMonthlyBtn" style="display: none;">
+                                    <i class="fas fa-print"></i>
+                                    طباعة التقرير
+                                </button>
+                            </div>
+                        </div>
+                        <div id="monthlyReportResult" class="report-result"></div>
+                    </div>
+
+                    <div class="report-section">
+                        <h3><i class="fas fa-boxes"></i> تقرير المخزون</h3>
+                        <div class="report-controls">
+                            <div class="report-actions">
+                                <button class="btn btn-primary" onclick="system.generateStockReport()">
+                                    <i class="fas fa-warehouse"></i>
+                                    تقرير المخزون الحالي
+                                </button>
+                                <button class="btn btn-secondary" onclick="system.generateLowStockReport()">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    المنتجات قليلة المخزون
+                                </button>
+                            </div>
+                            <div class="report-actions" style="margin-top: 10px;">
+                                <button class="btn btn-outline" onclick="system.printStockReport()" id="printStockBtn" style="display: none;">
+                                    <i class="fas fa-print"></i>
+                                    طباعة تقرير المخزون
+                                </button>
+                                <button class="btn btn-outline" onclick="system.printLowStockReport()" id="printLowStockBtn" style="display: none;">
+                                    <i class="fas fa-print"></i>
+                                    طباعة تقرير المخزون المنخفض
+                                </button>
+                            </div>
+                        </div>
+                        <div id="stockReportResult" class="report-result"></div>
+                    </div>
+
+                    <div class="report-section">
+                        <h3><i class="fas fa-star"></i> أفضل المنتجات مبيعاً</h3>
+                        <div class="report-controls">
+                            <div class="report-actions">
+                                <button class="btn btn-primary" onclick="system.generateTopProductsReport()">
+                                    <i class="fas fa-trophy"></i>
+                                    أفضل 10 منتجات
+                                </button>
+                                <button class="btn btn-secondary" onclick="system.printTopProductsReport()" id="printTopProductsBtn" style="display: none;">
+                                    <i class="fas fa-print"></i>
+                                    طباعة التقرير
+                                </button>
+                            </div>
+                        </div>
+                        <div id="topProductsResult" class="report-result"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة تعديل المنتج -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تعديل المنتج</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="editProductForm">
+                <div class="form-grid">
+                    <input type="hidden" id="editProductId">
+                    <div class="form-group">
+                        <label for="editProductName">اسم المنتج</label>
+                        <input type="text" id="editProductName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProductCategory">نوع القطعة</label>
+                        <select id="editProductCategory" required>
+                            <option value="mechanical">ميكانيكية</option>
+                            <option value="electrical">كهربائية</option>
+                            <option value="body">جسم السيارة</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProductCode">رقم الكود</label>
+                        <input type="text" id="editProductCode" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProductQuantity">الكمية</label>
+                        <input type="number" id="editProductQuantity" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProductPrice">السعر (ج.م)</label>
+                        <input type="number" id="editProductPrice" min="0" step="0.01" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
